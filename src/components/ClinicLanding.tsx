@@ -1,12 +1,14 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
 import {
   BOOKING_DAYS,
   BOOKING_SERVICES,
   BOOKING_SLOTS,
   CLINIC,
+  CLINIC_DOCTORS,
   CLINIC_HOURS,
+  type ClinicDoctor,
 } from "@/data/clinic";
 import { ClinicAtmosphere } from "./ClinicAtmosphere";
 import { EditorialHero } from "./EditorialHero";
@@ -62,11 +64,13 @@ async function copyToClipboard(text: string): Promise<boolean> {
 export function ClinicLanding() {
   const [status, setStatus] = useState<ClinicStatusState>({
     state: "checking",
-    text: "Jadwal praktik: Senin sampai Sabtu, 11.00 - 20.00 WIB.",
+    text: "Jadwal praktik: Senin sampai Sabtu (sesuai sesi dokter). Minggu tutup.",
     todayIndex: null,
   });
 
+  const [scheduleTab, setScheduleTab] = useState<"hari" | "dokter">("hari");
   const [service, setService] = useState<string>(BOOKING_SERVICES[0]);
+  const [doctor, setDoctor] = useState<string>("");
   const [day, setDay] = useState<string>("");
   const [slot, setSlot] = useState<string>("");
   const [patientName, setPatientName] = useState<string>("");
@@ -84,6 +88,8 @@ export function ClinicLanding() {
   const slotRef = useRef<HTMLSelectElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const waLinkRef = useRef<HTMLAnchorElement>(null);
+  const hariTabRef = useRef<HTMLButtonElement>(null);
+  const dokterTabRef = useRef<HTMLButtonElement>(null);
   const submitTimerRef = useRef<number | null>(null);
 
   function announce(message: string) {
@@ -94,28 +100,35 @@ export function ClinicLanding() {
   useEffect(() => {
     const wib = getJakartaNow();
     const dayIdx = wib.getDay();
-    const hour = wib.getHours();
-    const isWeekdayOrSat = dayIdx >= 1 && dayIdx <= 6;
-    const isOpenNow = isWeekdayOrSat && hour >= 11 && hour < 20;
+    const nowMin = wib.getHours() * 60 + wib.getMinutes();
+    const todayRow = CLINIC_HOURS.find((r) => r.dayIndex === dayIdx);
+    const activeSession = todayRow?.sessions.find(
+      (s) => nowMin >= s.startMin && nowMin < s.endMin
+    );
+    const upcomingSession = todayRow?.sessions.find((s) => nowMin < s.startMin);
 
-    let text = "Tutup sekarang. Buka kembali besok pukul 11.00 - 20.00 WIB.";
-    if (isOpenNow) {
-      text = "Sedang buka sekarang (11.00 - 20.00 WIB). Reservasi via WhatsApp.";
-    } else if (isWeekdayOrSat && hour < 11) {
-      text = "Buka hari ini pukul 11.00 - 20.00 WIB. Jadwal sudah bisa dipesan lewat WhatsApp.";
-    } else if (dayIdx === 6 && hour >= 20) {
-      text = "Tutup sekarang (Minggu libur). Buka kembali Senin pukul 11.00 WIB.";
+    let text = "Tutup sekarang. Buka kembali besok sesuai jadwal sesi dokter.";
+    if (activeSession) {
+      text = `Sedang praktik sekarang: ${activeSession.doctor} (${activeSession.timeLabel} WIB).`;
+    } else if (upcomingSession) {
+      const prefix =
+        todayRow && todayRow.sessions[0] === upcomingSession
+          ? "Buka hari ini mulai"
+          : "Jeda antar sesi, lanjut";
+      text = `${prefix} ${upcomingSession.timeLabel} WIB (${upcomingSession.doctor}).`;
     } else if (dayIdx === 0) {
-      text = "Tutup hari Minggu. Buka kembali Senin pukul 11.00 - 20.00 WIB.";
+      text = "Tutup hari Minggu. Buka kembali Senin mulai 11.00 WIB (drg. Dannyar Ysmu).";
+    } else if (dayIdx === 6) {
+      text = "Sesi hari Sabtu selesai (Minggu libur). Buka kembali Senin pukul 11.00 WIB.";
     }
 
     setStatus({
-      state: isOpenNow ? "open" : "closed",
+      state: activeSession ? "open" : "closed",
       text,
       todayIndex: dayIdx,
     });
 
-    if (isWeekdayOrSat) {
+    if (dayIdx >= 1 && dayIdx <= 6) {
       const dayNames = ["", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
       setDay((prev) => prev || dayNames[dayIdx]);
     }
@@ -128,6 +141,7 @@ export function ClinicLanding() {
   }, []);
 
   const errorCount = Object.values(errors).filter(Boolean).length;
+  const selectedDayInfo = CLINIC_HOURS.find((r) => r.label === day);
 
   function focusBookingField() {
     if (formPhase === "ready") {
@@ -155,13 +169,47 @@ export function ClinicLanding() {
     announce(`Layanan ${chosenService} sudah dipilih di form reservasi.`);
   }
 
+  function handlePickDoctor(chosenDoctor: ClinicDoctor) {
+    setDoctor(chosenDoctor.name);
+    setDay(chosenDoctor.defaultDay);
+    setSlot(chosenDoctor.defaultSlot);
+    setFormPhase("idle");
+    setErrors((prev) => ({ ...prev, day: undefined, slot: undefined }));
+    bookingSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.setTimeout(() => {
+      nameRef.current?.focus({ preventScroll: true });
+    }, 150);
+    announce(`${chosenDoctor.name} sudah dipilih di form reservasi.`);
+  }
+
+  function handleScheduleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    if (
+      event.key === "ArrowRight" ||
+      event.key === "ArrowLeft" ||
+      event.key === "Home" ||
+      event.key === "End"
+    ) {
+      event.preventDefault();
+      const next =
+        event.key === "Home"
+          ? "hari"
+          : event.key === "End"
+            ? "dokter"
+            : scheduleTab === "hari"
+              ? "dokter"
+              : "hari";
+      setScheduleTab(next);
+      (next === "hari" ? hariTabRef : dokterTabRef).current?.focus();
+    }
+  }
+
   function handleBookingSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const nextErrors: BookingErrors = {};
     if (!service.trim()) nextErrors.service = "Pilih jenis perawatan terlebih dahulu.";
     if (!day.trim()) nextErrors.day = "Pilih hari kunjungan (Senin sampai Sabtu).";
-    if (!slot.trim()) nextErrors.slot = "Pilih rentang jam kunjungan.";
+    if (!slot.trim()) nextErrors.slot = "Pilih sesi kunjungan.";
     if (patientName.trim().length < 2) {
       nextErrors.name = "Tulis nama pasien minimal 2 huruf.";
     }
@@ -182,6 +230,9 @@ export function ClinicLanding() {
       `- Layanan: ${service}`,
       `- Rencana kunjungan: ${day}, ${slot}`,
     ];
+    if (doctor.trim()) {
+      lines.push(`- Dokter pilihan: ${doctor}`);
+    }
     if (notes.trim()) {
       lines.push(`- Catatan: ${notes.trim()}`);
     }
@@ -254,43 +305,126 @@ export function ClinicLanding() {
                 <span className="motif-diamond" />
                 <span className="motif-rule" />
               </div>
-              <h2>Jadwal praktik &amp; alur datang</h2>
+              <h2>Jadwal praktik &amp; tim dokter</h2>
               <p className="section-desc">
-                Klinik melayani pasien setiap Senin hingga Sabtu. Konfirmasi jadwal terlebih dahulu lewat WhatsApp sebelum berkunjung.
+                Klinik melayani setiap Senin hingga Sabtu dalam dua sesi harian. Pilih tab di bawah untuk melihat jadwal per hari atau per dokter.
               </p>
 
-              <table
-                className="hours-table"
-                aria-label="Jam operasional Marlina Dental Care"
+              <div
+                className="schedule-tabs"
+                role="tablist"
+                aria-label="Tampilan jadwal praktik"
               >
-                <thead>
-                  <tr>
-                    <th scope="col">Hari</th>
-                    <th scope="col">Jam Layanan (WIB)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {CLINIC_HOURS.map((row) => {
-                    const isToday = status.todayIndex === row.dayIndex;
-                    const rowClass = [
-                      isToday ? "is-today" : "",
-                      row.closed ? "row-closed" : "",
-                    ]
-                      .filter(Boolean)
-                      .join(" ");
+                <button
+                  ref={hariTabRef}
+                  type="button"
+                  role="tab"
+                  id="sched-tab-hari"
+                  className="tab-btn"
+                  aria-selected={scheduleTab === "hari"}
+                  aria-controls="sched-panel-hari"
+                  tabIndex={scheduleTab === "hari" ? 0 : -1}
+                  onClick={() => setScheduleTab("hari")}
+                  onKeyDown={handleScheduleTabKeyDown}
+                >
+                  Per Hari
+                </button>
+                <button
+                  ref={dokterTabRef}
+                  type="button"
+                  role="tab"
+                  id="sched-tab-dokter"
+                  className="tab-btn"
+                  aria-selected={scheduleTab === "dokter"}
+                  aria-controls="sched-panel-dokter"
+                  tabIndex={scheduleTab === "dokter" ? 0 : -1}
+                  onClick={() => setScheduleTab("dokter")}
+                  onKeyDown={handleScheduleTabKeyDown}
+                >
+                  Jadwal Dokter (4)
+                </button>
+              </div>
 
-                    return (
-                      <tr key={row.dayIndex} className={rowClass || undefined}>
-                        <th scope="row">
-                          {row.label}
-                          {isToday && <span className="today-label">Hari ini</span>}
-                        </th>
-                        <td>{row.hours}</td>
+              {scheduleTab === "hari" ? (
+                <div
+                  id="sched-panel-hari"
+                  role="tabpanel"
+                  aria-labelledby="sched-tab-hari"
+                >
+                  <table
+                    className="hours-table"
+                    aria-label="Jam operasional harian Marlina Dental Care"
+                  >
+                    <thead>
+                      <tr>
+                        <th scope="col">Hari</th>
+                        <th scope="col">Sesi Praktik (WIB)</th>
                       </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                    </thead>
+                    <tbody>
+                      {CLINIC_HOURS.map((row) => {
+                        const isToday = status.todayIndex === row.dayIndex;
+                        const rowClass = [
+                          isToday ? "is-today" : "",
+                          row.closed ? "row-closed" : "",
+                        ]
+                          .filter(Boolean)
+                          .join(" ");
+
+                        return (
+                          <tr key={row.dayIndex} className={rowClass || undefined}>
+                            <th scope="row">
+                              {row.label}
+                              {isToday && <span className="today-label">Hari ini</span>}
+                            </th>
+                            <td className="hours-cell-multi">
+                              {row.closed ? (
+                                "Tutup"
+                              ) : (
+                                row.sessions.map((s) => (
+                                  <span key={s.timeLabel} className="session-line">
+                                    {s.timeLabel} WIB
+                                  </span>
+                                ))
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <div
+                  id="sched-panel-dokter"
+                  role="tabpanel"
+                  aria-labelledby="sched-tab-dokter"
+                >
+                  <ul className="doctor-schedule-list">
+                    {CLINIC_DOCTORS.map((doc) => (
+                      <li key={doc.name} className="doctor-row">
+                        <div className="doctor-info">
+                          <h3>{doc.name}</h3>
+                          <ul className="doctor-shifts">
+                            {doc.shifts.map((shift) => (
+                              <li key={`${doc.name}-${shift.days}`}>
+                                <strong>{shift.days}:</strong> {shift.hours}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-doctor-pick"
+                          onClick={() => handlePickDoctor(doc)}
+                        >
+                          Pilih
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               <ol className="flow-steps">
                 <li>
@@ -300,7 +434,7 @@ export function ClinicLanding() {
                   <div>
                     <h3>Konfirmasi slot lewat WhatsApp</h3>
                     <p>
-                      Kirim rencana perawatan dan pilihan jam ke admin di {CLINIC.phoneDisplay} untuk memastikan jadwal dokter dan perkiraan biaya awal.
+                      Kirim rencana perawatan dan pilihan sesi ke admin di {CLINIC.phoneDisplay} untuk memastikan jadwal dokter dan perkiraan biaya awal.
                     </p>
                   </div>
                 </li>
@@ -371,6 +505,23 @@ export function ClinicLanding() {
                     )}
                   </div>
 
+                  <div className="field-group">
+                    <label htmlFor="booking-doctor">Dokter pilihan (opsional)</label>
+                    <select
+                      id="booking-doctor"
+                      name="doctor"
+                      value={doctor}
+                      onChange={(e) => setDoctor(e.target.value)}
+                    >
+                      <option value="">Bebas / dokter yang bertugas</option>
+                      {CLINIC_DOCTORS.map((doc) => (
+                        <option key={doc.name} value={doc.name}>
+                          {doc.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
                   <div className="field-row">
                     <div className="field-group">
                       <label htmlFor="booking-day">Hari kunjungan</label>
@@ -402,7 +553,7 @@ export function ClinicLanding() {
                     </div>
 
                     <div className="field-group">
-                      <label htmlFor="booking-slot">Rentang jam (WIB)</label>
+                      <label htmlFor="booking-slot">Sesi kunjungan (WIB)</label>
                       <select
                         ref={slotRef}
                         id="booking-slot"
@@ -416,7 +567,7 @@ export function ClinicLanding() {
                         aria-describedby="booking-slot-error"
                         required
                       >
-                        <option value="">Pilih jam</option>
+                        <option value="">Pilih sesi</option>
                         {BOOKING_SLOTS.map((slotItem) => (
                           <option key={slotItem.value} value={slotItem.value}>
                             {slotItem.label}
@@ -430,6 +581,15 @@ export function ClinicLanding() {
                       )}
                     </div>
                   </div>
+
+                  {selectedDayInfo && selectedDayInfo.sessions.length > 0 && (
+                    <p className="day-duty-hint">
+                      Dokter hari {selectedDayInfo.label}:{" "}
+                      {selectedDayInfo.sessions
+                        .map((s) => `${s.doctor} (${s.timeLabel})`)
+                        .join(" · ")}
+                    </p>
+                  )}
 
                   <div className="field-group">
                     <label htmlFor="booking-name">Nama pasien</label>
@@ -461,7 +621,7 @@ export function ClinicLanding() {
                     <textarea
                       id="booking-notes"
                       name="notes"
-                      rows={3}
+                      rows={2}
                       placeholder="Keluhan yang dirasakan atau pertanyaan estimasi biaya"
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
@@ -669,7 +829,7 @@ export function ClinicLanding() {
               </div>
             </div>
             <p className="footer-disclaimer">
-              Pratinjau konsep halaman web ini disiapkan khusus untuk {CLINIC.officialType} {CLINIC.name} menggunakan dokumentasi ruang dan informasi publik klinik. Profil dokter, daftar tarif resmi, dan penyesuaian tambahan dapat dilengkapi bersama pihak klinik.
+              Pratinjau konsep halaman web ini disiapkan khusus untuk {CLINIC.officialType} {CLINIC.name} menggunakan dokumentasi ruang, jadwal dokter, dan informasi publik klinik. Daftar tarif resmi dan penyesuaian tambahan dapat dilengkapi bersama pihak klinik.
             </p>
           </div>
 

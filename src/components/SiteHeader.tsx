@@ -203,7 +203,7 @@ export function SiteHeader({ onFocusBooking }: SiteHeaderProps) {
           </nav>
 
           <p className="mobile-dialog-note">
-            Senin sampai Sabtu, 11.00 - 20.00 WIB. Minggu dan Hari Libur Nasional tutup.
+            Senin sampai Sabtu (2 sesi harian sesuai jadwal dokter). Minggu dan Hari Libur Nasional tutup.
           </p>
         </div>
       </dialog>

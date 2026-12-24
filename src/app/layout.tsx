@@ -21,7 +21,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 const seoTitle =
   "Klinik Gigi Pulo Gebang | Marlina Dental Care Jakarta Timur";
 const seoDescription =
-  "Klinik Pratama terakreditasi Marlina Dental Care, Pulo Gebang Permai, Cakung. Dokter berlisensi, layanan scaling, tambal, behel, estetik. Buka 11.00-20.00.";
+  "Klinik Pratama terakreditasi Marlina Dental Care, Pulo Gebang Permai, Cakung. 4 dokter gigi berlisensi untuk scaling, tambal, behel, estetik, dan cabut.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),

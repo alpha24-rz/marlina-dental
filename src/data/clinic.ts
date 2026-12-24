@@ -18,11 +18,26 @@ export interface ClinicService {
   keywords: string;
 }
 
+export interface ClinicSession {
+  startMin: number;
+  endMin: number;
+  timeLabel: string;
+  doctor: string;
+}
+
 export interface ClinicHourRow {
   dayIndex: number;
   label: string;
   hours: string;
+  sessions: readonly ClinicSession[];
   closed?: boolean;
+}
+
+export interface ClinicDoctor {
+  name: string;
+  shifts: ReadonlyArray<{ days: string; hours: string }>;
+  defaultDay: string;
+  defaultSlot: string;
 }
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -68,7 +83,7 @@ export const CLINIC = {
     latitude: -6.1965071,
     longitude: 106.9543891,
   },
-  hoursSummary: "Senin - Sabtu, 11.00 - 20.00 WIB",
+  hoursSummary: "Senin - Sabtu, 10.00 - 20.00 WIB",
 } as const;
 
 export const BOOKING_SERVICES = [
@@ -90,10 +105,46 @@ export const BOOKING_DAYS = [
 ] as const;
 
 export const BOOKING_SLOTS = [
-  { value: "Siang (11.00 - 14.00 WIB)", label: "Siang (11.00 - 14.00)" },
-  { value: "Sore (14.00 - 17.00 WIB)", label: "Sore (14.00 - 17.00)" },
-  { value: "Malam (17.00 - 20.00 WIB)", label: "Malam (17.00 - 20.00)" },
+  { value: "Sesi Pagi / Siang (10.00 - 15.30 WIB)", label: "Pagi / Siang (sesuai sesi dokter)" },
+  { value: "Sesi Sore / Malam (16.00 - 20.00 WIB)", label: "Sore / Malam (16.00 - 20.00 WIB)" },
 ] as const;
+
+export const CLINIC_DOCTORS: readonly ClinicDoctor[] = [
+  {
+    name: "drg. Lucy Marlina",
+    shifts: [
+      { days: "Senin & Sabtu", hours: "16.00 - 20.00 WIB" },
+      { days: "Rabu", hours: "10.00 - 14.00 WIB" },
+    ],
+    defaultDay: "Senin",
+    defaultSlot: "Sesi Sore / Malam (16.00 - 20.00 WIB)",
+  },
+  {
+    name: "drg. Mega Nur Fitasari",
+    shifts: [
+      { days: "Kamis", hours: "11.00 - 15.00 WIB" },
+      { days: "Selasa & Jumat", hours: "16.00 - 20.00 WIB" },
+    ],
+    defaultDay: "Kamis",
+    defaultSlot: "Sesi Pagi / Siang (10.00 - 15.30 WIB)",
+  },
+  {
+    name: "drg. Aries Mendy",
+    shifts: [{ days: "Selasa", hours: "11.00 - 15.30 WIB" }],
+    defaultDay: "Selasa",
+    defaultSlot: "Sesi Pagi / Siang (10.00 - 15.30 WIB)",
+  },
+  {
+    name: "drg. Dannyar Ysmu",
+    shifts: [
+      { days: "Senin & Jumat", hours: "11.00 - 15.00 WIB" },
+      { days: "Rabu & Kamis", hours: "16.00 - 20.00 WIB" },
+      { days: "Sabtu", hours: "13.00 - 15.00 WIB" },
+    ],
+    defaultDay: "Senin",
+    defaultSlot: "Sesi Pagi / Siang (10.00 - 15.30 WIB)",
+  },
+];
 
 export const SERVICE_TABS: ReadonlyArray<{
   id: string;
@@ -256,16 +307,65 @@ export const CLINIC_PILLARS: readonly ClinicPillar[] = [
 ];
 
 export const CLINIC_HOURS: readonly ClinicHourRow[] = [
-  { dayIndex: 1, label: "Senin", hours: "11.00 - 20.00 WIB" },
-  { dayIndex: 2, label: "Selasa", hours: "11.00 - 20.00 WIB" },
-  { dayIndex: 3, label: "Rabu", hours: "11.00 - 20.00 WIB" },
-  { dayIndex: 4, label: "Kamis", hours: "11.00 - 20.00 WIB" },
-  { dayIndex: 5, label: "Jumat", hours: "11.00 - 20.00 WIB" },
-  { dayIndex: 6, label: "Sabtu", hours: "11.00 - 20.00 WIB" },
+  {
+    dayIndex: 1,
+    label: "Senin",
+    hours: "11.00 - 15.00 & 16.00 - 20.00 WIB",
+    sessions: [
+      { startMin: 660, endMin: 900, timeLabel: "11.00 - 15.00", doctor: "drg. Dannyar Ysmu" },
+      { startMin: 960, endMin: 1200, timeLabel: "16.00 - 20.00", doctor: "drg. Lucy Marlina" },
+    ],
+  },
+  {
+    dayIndex: 2,
+    label: "Selasa",
+    hours: "11.00 - 15.30 & 16.00 - 20.00 WIB",
+    sessions: [
+      { startMin: 660, endMin: 930, timeLabel: "11.00 - 15.30", doctor: "drg. Aries Mendy" },
+      { startMin: 960, endMin: 1200, timeLabel: "16.00 - 20.00", doctor: "drg. Mega Nur Fitasari" },
+    ],
+  },
+  {
+    dayIndex: 3,
+    label: "Rabu",
+    hours: "10.00 - 14.00 & 16.00 - 20.00 WIB",
+    sessions: [
+      { startMin: 600, endMin: 840, timeLabel: "10.00 - 14.00", doctor: "drg. Lucy Marlina" },
+      { startMin: 960, endMin: 1200, timeLabel: "16.00 - 20.00", doctor: "drg. Dannyar Ysmu" },
+    ],
+  },
+  {
+    dayIndex: 4,
+    label: "Kamis",
+    hours: "11.00 - 15.00 & 16.00 - 20.00 WIB",
+    sessions: [
+      { startMin: 660, endMin: 900, timeLabel: "11.00 - 15.00", doctor: "drg. Mega Nur Fitasari" },
+      { startMin: 960, endMin: 1200, timeLabel: "16.00 - 20.00", doctor: "drg. Dannyar Ysmu" },
+    ],
+  },
+  {
+    dayIndex: 5,
+    label: "Jumat",
+    hours: "11.00 - 15.00 & 16.00 - 20.00 WIB",
+    sessions: [
+      { startMin: 660, endMin: 900, timeLabel: "11.00 - 15.00", doctor: "drg. Dannyar Ysmu" },
+      { startMin: 960, endMin: 1200, timeLabel: "16.00 - 20.00", doctor: "drg. Mega Nur Fitasari" },
+    ],
+  },
+  {
+    dayIndex: 6,
+    label: "Sabtu",
+    hours: "13.00 - 15.00 & 16.00 - 20.00 WIB",
+    sessions: [
+      { startMin: 780, endMin: 900, timeLabel: "13.00 - 15.00", doctor: "drg. Dannyar Ysmu" },
+      { startMin: 960, endMin: 1200, timeLabel: "16.00 - 20.00", doctor: "drg. Lucy Marlina" },
+    ],
+  },
   {
     dayIndex: 0,
     label: "Minggu & Hari Libur Nasional",
     hours: "Tutup",
+    sessions: [],
     closed: true,
   },
 ];

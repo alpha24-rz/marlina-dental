@@ -126,13 +126,13 @@ export function EditorialHero({
           <dl className="facts-grid">
             <div className="fact-cell">
               <dt>Jam Praktik</dt>
-              <dd className="fact-value">11.00 - 20.00</dd>
-              <dd className="fact-sub">WIB, Senin sampai Sabtu</dd>
+              <dd className="fact-value">Senin - Sabtu</dd>
+              <dd className="fact-sub">2 sesi tiap hari, tutup Minggu</dd>
             </div>
             <div className="fact-cell">
-              <dt>Hari Libur</dt>
-              <dd className="fact-value">Minggu</dd>
-              <dd className="fact-sub">Tutup pada Hari Libur Nasional</dd>
+              <dt>Tim Dokter</dt>
+              <dd className="fact-value">4 Dokter Gigi</dd>
+              <dd className="fact-sub">Berlisensi, cek tab jadwal dokter</dd>
             </div>
             <div className="fact-cell">
               <dt>Lokasi Klinik</dt>

@@ -1,5 +1,11 @@
 import { ClinicLanding } from "@/components/ClinicLanding";
-import { CLINIC, CLINIC_BRAND_VOICE, CLINIC_SERVICES, SITE_URL } from "@/data/clinic";
+import {
+  CLINIC,
+  CLINIC_BRAND_VOICE,
+  CLINIC_DOCTORS,
+  CLINIC_SERVICES,
+  SITE_URL,
+} from "@/data/clinic";
 
 function buildDentistJsonLd() {
   const origin = new URL(SITE_URL).origin;
@@ -45,6 +51,30 @@ function buildDentistJsonLd() {
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Thursday", "Friday"],
+        opens: "11:00",
+        closes: "15:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Tuesday"],
+        opens: "11:00",
+        closes: "15:30",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Wednesday"],
+        opens: "10:00",
+        closes: "14:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Saturday"],
+        opens: "13:00",
+        closes: "15:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
         dayOfWeek: [
           "Monday",
           "Tuesday",
@@ -53,10 +83,15 @@ function buildDentistJsonLd() {
           "Friday",
           "Saturday",
         ],
-        opens: "11:00",
+        opens: "16:00",
         closes: "20:00",
       },
     ],
+    employee: CLINIC_DOCTORS.map((doc) => ({
+      "@type": "Person",
+      name: doc.name,
+      jobTitle: "Dokter Gigi",
+    })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Layanan Perawatan Gigi",
