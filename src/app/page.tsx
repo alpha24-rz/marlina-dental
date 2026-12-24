@@ -1,5 +1,5 @@
 import { ClinicLanding } from "@/components/ClinicLanding";
-import { CLINIC, CLINIC_SERVICES, SITE_URL } from "@/data/clinic";
+import { CLINIC, CLINIC_BRAND_VOICE, CLINIC_SERVICES, SITE_URL } from "@/data/clinic";
 
 function buildDentistJsonLd() {
   const origin = new URL(SITE_URL).origin;
@@ -12,8 +12,9 @@ function buildDentistJsonLd() {
     "@id": `${SITE_URL}/#dentist`,
     name: CLINIC.officialFullName,
     alternateName: "Marlina Dental Care Pulogebang",
+    slogan: `${CLINIC_BRAND_VOICE.headline} ${CLINIC_BRAND_VOICE.quote}`,
     description:
-      "Klinik gigi keluarga di Perumahan Pulo Gebang Permai, Cakung, Jakarta Timur. Melayani scaling, tambal gigi, pemasangan behel, perawatan estetik, dan pencabutan gigi dengan reservasi WhatsApp.",
+      "Klinik Pratama terakreditasi di Perumahan Pulo Gebang Permai, Cakung, Jakarta Timur. Ditangani dokter gigi berlisensi dengan material berkualitas untuk scaling, tambal, pasang behel, estetik, dan cabut gigi.",
     url: `${SITE_URL}/`,
     telephone: CLINIC.phoneIntl,
     logo: toAbsolute(CLINIC.logoSrc),

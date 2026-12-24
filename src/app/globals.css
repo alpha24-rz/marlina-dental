@@ -775,7 +775,6 @@ input[type="color"] {
 .philosophy-inner {
   position: relative;
   z-index: 1;
-  max-width: 920px;
 }
 
 .philosophy-eyebrow {
@@ -786,13 +785,69 @@ input[type="color"] {
 }
 
 .philosophy-statement {
-  margin: 0;
+  margin: 0 0 20px;
+  max-width: 880px;
   font-family: var(--font-display), Georgia, serif;
   font-weight: 500;
-  font-size: clamp(1.5rem, 3.3vw, 2.55rem);
-  line-height: 1.32;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+  line-height: 1.28;
+  letter-spacing: -0.025em;
   color: var(--ink);
+}
+
+.philosophy-sub {
+  margin: 0 0 36px;
+  max-width: 58ch;
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+  color: var(--ink-muted);
+}
+
+.pillars-strip {
+  list-style: none;
+  margin: 0;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.pillar-item {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pillar-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.pillar-index {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--accent);
+}
+
+.pillar-item h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pillar-item p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+  max-width: 38ch;
+}
+
+.philosophy-cta-row {
+  margin-top: 24px;
 }
 
 .reveal-word {
@@ -1759,6 +1814,27 @@ textarea::placeholder {
 
   .philosophy-section {
     padding: 112px 0;
+  }
+
+  .pillars-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    padding-top: 36px;
+  }
+
+  .pillar-item {
+    padding: 0 28px 0 0;
+    border-bottom: 0;
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  .pillar-item:not(:first-child) {
+    padding-left: 28px;
+  }
+
+  .pillar-item:last-child {
+    padding-right: 0;
+    border-right: 0;
   }
 
   .services-section {

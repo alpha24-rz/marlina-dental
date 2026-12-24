@@ -234,7 +234,7 @@ export function ClinicLanding() {
           onFocusBooking={focusBookingField}
         />
 
-        <PhilosophyReveal />
+        <PhilosophyReveal onFocusBooking={focusBookingField} />
 
         <TreatmentShowcase
           onPickService={handlePickService}

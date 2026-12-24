@@ -219,6 +219,42 @@ export const CLINIC_SERVICES: readonly ClinicService[] = [
   },
 ];
 
+export interface ClinicPillar {
+  index: string;
+  title: string;
+  description: string;
+}
+
+export const CLINIC_BRAND_VOICE = {
+  headline: "Harga boleh berbeda, kualitas tetap jadi prioritas.",
+  subheadline:
+    "Kami menjaga keseimbangan antara kualitas perawatan, keamanan tindakan, dan harga yang wajar.",
+  quote:
+    "Kami percaya, senyum sehat dimulai dari kualitas layanan dan kepercayaan.",
+  ctaLabel: "Konsultasi untuk tahu lebih lanjut",
+} as const;
+
+export const CLINIC_PILLARS: readonly ClinicPillar[] = [
+  {
+    index: "01",
+    title: "Bahan Berkualitas",
+    description:
+      "Menggunakan material berkualitas tinggi yang aman, nyaman, dan tahan lama untuk hasil perawatan terbaik.",
+  },
+  {
+    index: "02",
+    title: "Dokter Berlisensi",
+    description:
+      "Ditangani oleh dokter gigi berlisensi dan berpengalaman dengan standar perawatan profesional.",
+  },
+  {
+    index: "03",
+    title: "Klinik Terakreditasi",
+    description:
+      "Klinik Pratama terakreditasi yang memenuhi standar pelayanan serta keamanan tindakan secara ketat.",
+  },
+];
+
 export const CLINIC_HOURS: readonly ClinicHourRow[] = [
   { dayIndex: 1, label: "Senin", hours: "11.00 - 20.00 WIB" },
   { dayIndex: 2, label: "Selasa", hours: "11.00 - 20.00 WIB" },
