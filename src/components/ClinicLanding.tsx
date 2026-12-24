@@ -320,7 +320,7 @@ export function ClinicLanding() {
 
             <aside
               ref={bookingSectionRef}
-              id="booking"
+              id="reservasi"
               className="booking-card"
               aria-labelledby="booking-heading"
             >
@@ -627,7 +627,7 @@ export function ClinicLanding() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      linktr.ee/marlinadentalcare (IG, TikTok &amp; Booking)
+                      linktr.ee/marlinadentalcare (IG, TikTok &amp; Reservasi)
                     </a>
                   </dd>
                 </div>
@@ -678,8 +678,8 @@ export function ClinicLanding() {
             <a href="#suasana">Suasana</a>
             <a href="#jadwal">Jadwal</a>
             <a href="#lokasi">Lokasi</a>
-            <a href="#booking" onClick={focusBookingField}>
-              Booking WA
+            <a href="#reservasi" onClick={focusBookingField}>
+              Reservasi WA
             </a>
             <a
               href={CLINIC.linktreeUrl}

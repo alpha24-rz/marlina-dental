@@ -202,7 +202,7 @@ export function TreatmentShowcase({
                     className="btn-kinetic btn-kinetic-plum btn-full"
                     onClick={() => onPickService(activeService.bookingValue)}
                   >
-                    <span>Pilih {activeService.shortTitle} untuk Booking</span>
+                    <span>Pilih {activeService.shortTitle} untuk Reservasi</span>
                     <span className="btn-kinetic-disc" aria-hidden="true">
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                         <path

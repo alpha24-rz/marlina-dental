@@ -84,11 +84,11 @@ export function SiteHeader({ onFocusBooking }: SiteHeaderProps) {
               Lokasi
             </a>
             <a
-              href="#booking"
+              href="#reservasi"
               className={`btn btn-nav ${scrolled ? "btn-primary" : "btn-light"}`}
               onClick={() => onFocusBooking?.()}
             >
-              Booking WA
+              Reservasi WA
             </a>
           </nav>
 
@@ -191,14 +191,14 @@ export function SiteHeader({ onFocusBooking }: SiteHeaderProps) {
               Lokasi &amp; Kontak
             </a>
             <a
-              href="#booking"
+              href="#reservasi"
               className="btn btn-primary btn-full"
               onClick={() => {
                 closeMenu(false);
                 onFocusBooking?.();
               }}
             >
-              Booking Jadwal via WhatsApp
+              Reservasi Jadwal via WhatsApp
             </a>
           </nav>
 

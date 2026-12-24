@@ -91,7 +91,7 @@ export function PhilosophyReveal({ onFocusBooking }: PhilosophyRevealProps) {
 
         <div className="philosophy-cta-row">
           <a
-            href="#booking"
+            href="#reservasi"
             className="text-link"
             onClick={() => onFocusBooking?.()}
           >

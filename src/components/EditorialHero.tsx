@@ -90,7 +90,7 @@ export function EditorialHero({
 
             <div className="hero-actions">
               <a
-                href="#booking"
+                href="#reservasi"
                 id="hero-booking-cta"
                 className="btn-kinetic btn-kinetic-light"
                 onClick={onFocusBooking}
