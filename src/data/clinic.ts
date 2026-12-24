@@ -26,12 +26,19 @@ export interface ClinicHourRow {
 }
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const RAW_SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://marlina-dental.vercel.app"
+).replace(/\/+$/, "");
+
+export const SITE_URL = `${RAW_SITE_URL}${BASE_PATH}`;
 
 export const CLINIC = {
   name: "Marlina Dental Care",
   officialType: "Klinik Pratama",
+  officialFullName: "Klinik Pratama Marlina Dental Care",
   shortName: "MARLINA",
   shortArea: "Klinik Pratama · Pulo Gebang",
+  siteUrl: SITE_URL,
   logoSrc: `${BASE_PATH}/images/marlina-logo.jpg`,
   heroImage: `${BASE_PATH}/images/marlina-ruang-praktik.jpg`,
   receptionImage: `${BASE_PATH}/images/marlina-resepsionis.jpg`,
@@ -39,6 +46,7 @@ export const CLINIC = {
   unitMonitorImage: `${BASE_PATH}/images/marlina-unit-monitor.jpg`,
   whatsappNumber: "6282246365756",
   phoneDisplay: "0822-4636-5756",
+  phoneIntl: "+62-822-4636-5756",
   phoneHref: "tel:+6282246365756",
   whatsappBaseUrl: "https://wa.me/6282246365756",
   linktreeUrl: "https://linktr.ee/marlinadentalcare",
@@ -48,6 +56,18 @@ export const CLINIC = {
     "Pertokoan Blok FD 6, Perumahan Pulo Gebang Permai, Jakarta Timur",
   fullAddress:
     "Pertokoan Blok FD 6, Jl. Flamboyan, Perumahan Pulo Gebang Permai, RT.6/RW.12, Pulo Gebang, Kec. Cakung, Kota Jakarta Timur, DKI Jakarta 13950",
+  addressParts: {
+    streetAddress:
+      "Pertokoan Blok FD 6, Jl. Flamboyan, Perumahan Pulo Gebang Permai, RT.6/RW.12, Pulo Gebang",
+    addressLocality: "Cakung, Jakarta Timur",
+    addressRegion: "DKI Jakarta",
+    postalCode: "13950",
+    addressCountry: "ID",
+  },
+  geo: {
+    latitude: -6.1965071,
+    longitude: 106.9543891,
+  },
   hoursSummary: "Senin - Sabtu, 11.00 - 20.00 WIB",
 } as const;
 

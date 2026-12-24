@@ -1,6 +1,86 @@
 import { ClinicLanding } from "@/components/ClinicLanding";
+import { CLINIC, CLINIC_SERVICES, SITE_URL } from "@/data/clinic";
 
-export default function HomePage() {
-  return <ClinicLanding />;
+function buildDentistJsonLd() {
+  const origin = new URL(SITE_URL).origin;
+  const toAbsolute = (path: string) =>
+    path.startsWith("http") ? path : `${origin}${path}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "@id": `${SITE_URL}/#dentist`,
+    name: CLINIC.officialFullName,
+    alternateName: "Marlina Dental Care Pulogebang",
+    description:
+      "Klinik gigi keluarga di Perumahan Pulo Gebang Permai, Cakung, Jakarta Timur. Melayani scaling, tambal gigi, pemasangan behel, perawatan estetik, dan pencabutan gigi dengan reservasi WhatsApp.",
+    url: `${SITE_URL}/`,
+    telephone: CLINIC.phoneIntl,
+    logo: toAbsolute(CLINIC.logoSrc),
+    image: [
+      toAbsolute(CLINIC.heroImage),
+      toAbsolute(CLINIC.receptionImage),
+      toAbsolute(CLINIC.consultationImage),
+      toAbsolute(CLINIC.unitMonitorImage),
+    ],
+    address: {
+      "@type": "PostalAddress",
+      ...CLINIC.addressParts,
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: CLINIC.geo.latitude,
+      longitude: CLINIC.geo.longitude,
+    },
+    hasMap: CLINIC.mapsUrl,
+    sameAs: [CLINIC.linktreeUrl],
+    medicalSpecialty: "Dentistry",
+    isAcceptingNewPatients: true,
+    areaServed: [
+      { "@type": "Place", name: "Pulo Gebang" },
+      { "@type": "Place", name: "Cakung" },
+      { "@type": "City", name: "Jakarta Timur" },
+    ],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "11:00",
+        closes: "20:00",
+      },
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Layanan Perawatan Gigi",
+      itemListElement: CLINIC_SERVICES.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "MedicalProcedure",
+          name: service.title,
+          description: service.description,
+        },
+      })),
+    },
+  };
 }
 
+export default function HomePage() {
+  const jsonLd = buildDentistJsonLd();
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <ClinicLanding />
+    </>
+  );
+}

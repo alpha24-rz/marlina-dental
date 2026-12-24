@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { CLINIC, SITE_URL } from "@/data/clinic";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -17,15 +18,84 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const seoTitle =
+  "Klinik Gigi Pulo Gebang | Marlina Dental Care Jakarta Timur";
+const seoDescription =
+  "Klinik Pratama Marlina Dental Care, Pulo Gebang Permai, Cakung. Layanan scaling, tambal, behel, estetik, dan cabut gigi. Senin-Sabtu 11.00-20.00 WIB.";
+
 export const metadata: Metadata = {
-  title: "Marlina Dental Care | Klinik Gigi Keluarga Pulo Gebang, Jakarta Timur",
-  description:
-    "Klinik gigi keluarga di Pertokoan Blok FD 6, Perumahan Pulo Gebang Permai, Cakung, Jakarta Timur. Layanan scaling, tambal gigi, behel, estetik, dan pencabutan dengan reservasi WhatsApp.",
+  metadataBase: new URL(`${SITE_URL}/`),
+  title: {
+    default: seoTitle,
+    template: `%s | ${CLINIC.name}`,
+  },
+  description: seoDescription,
+  applicationName: CLINIC.name,
+  category: "health",
+  keywords: [
+    "Marlina Dental Care",
+    "Klinik Pratama Marlina Dental Care",
+    "klinik gigi Pulo Gebang",
+    "dokter gigi Pulo Gebang",
+    "klinik gigi Cakung",
+    "dokter gigi Jakarta Timur",
+    "scaling gigi Pulo Gebang",
+    "pasang behel Pulo Gebang",
+    "tambal gigi Jakarta Timur",
+    "perawatan gigi keluarga Cakung",
+  ],
+  alternates: {
+    canonical: "./",
+  },
+  icons: {
+    icon: [{ url: CLINIC.logoSrc, type: "image/jpeg" }],
+    apple: [{ url: CLINIC.logoSrc, type: "image/jpeg" }],
+  },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: "./",
+    siteName: CLINIC.officialFullName,
+    title: seoTitle,
+    description: seoDescription,
+    images: [
+      {
+        url: CLINIC.heroImage,
+        width: 1024,
+        height: 575,
+        alt: "Ruang praktik Klinik Pratama Marlina Dental Care Pulo Gebang dengan dua dental unit",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: seoTitle,
+    description: seoDescription,
+    images: [CLINIC.heroImage],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  other: {
+    "geo.region": "ID-JK",
+    "geo.placename": "Pulo Gebang, Cakung, Jakarta Timur",
+    "geo.position": `${CLINIC.geo.latitude};${CLINIC.geo.longitude}`,
+    ICBM: `${CLINIC.geo.latitude}, ${CLINIC.geo.longitude}`,
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#551A80",
 };
 
 export default function RootLayout({
@@ -39,4 +109,3 @@ export default function RootLayout({
     </html>
   );
 }
-
