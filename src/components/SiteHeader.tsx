@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { CLINIC } from "@/data/clinic";
 
 interface SiteHeaderProps {
@@ -9,17 +9,9 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ onFocusBooking }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openBtnRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   function openMenu() {
     const dialog = dialogRef.current;
@@ -50,8 +42,8 @@ export function SiteHeader({ onFocusBooking }: SiteHeaderProps) {
         Langsung ke isi utama
       </a>
 
-      <header className="floating-header">
-        <div className={`header-shell${scrolled ? " is-scrolled" : ""}`}>
+      <header className="site-header">
+        <div className="container header-inner">
           <a
             href="#top"
             className="brand"
@@ -60,8 +52,8 @@ export function SiteHeader({ onFocusBooking }: SiteHeaderProps) {
             <img
               src={CLINIC.logoSrc}
               alt="Logo Marlina Dental Care"
-              width={40}
-              height={40}
+              width={42}
+              height={42}
               className="brand-logo"
             />
             <span className="brand-text">
@@ -83,26 +75,14 @@ export function SiteHeader({ onFocusBooking }: SiteHeaderProps) {
             <a href="#lokasi" className="nav-link">
               Lokasi
             </a>
+            <a
+              href="#booking"
+              className="btn btn-primary btn-nav"
+              onClick={() => onFocusBooking?.()}
+            >
+              Booking WA
+            </a>
           </nav>
-
-          <a
-            href="#booking"
-            className="btn-kinetic btn-kinetic-plum btn-kinetic-compact header-cta"
-            onClick={() => onFocusBooking?.()}
-          >
-            <span>Booking WA</span>
-            <span className="btn-kinetic-disc" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                <path
-                  d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-          </a>
 
           <button
             ref={openBtnRef}
@@ -186,7 +166,7 @@ export function SiteHeader({ onFocusBooking }: SiteHeaderProps) {
               className="mobile-nav-link"
               onClick={() => closeMenu(false)}
             >
-              Suasana Ruang Konsep
+              Suasana Ruang Klinik
             </a>
             <a
               href="#jadwal"

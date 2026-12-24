@@ -40,7 +40,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 92px;
+  scroll-padding-top: 76px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -146,38 +146,21 @@ input[type="color"] {
   margin-inline: auto;
 }
 
-/* Floating Editorial Pill Header (1 frosted glass surface per R-10) */
-.floating-header {
-  position: fixed;
-  top: 12px;
-  left: 0;
-  right: 0;
+/* Standard Sticky Header */
+.site-header {
+  position: sticky;
+  top: 0;
   z-index: 80;
-  padding-inline: 14px;
-  pointer-events: none;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-.header-shell {
-  pointer-events: auto;
-  width: min(100%, 1020px);
-  margin-inline: auto;
+.header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 8px 10px 8px 12px;
-  border-radius: var(--radius-pill);
-  background-color: rgba(250, 248, 252, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(120, 112, 133, 0.34);
-  box-shadow: var(--shadow-header);
-  transition: background-color 220ms ease, border-color 220ms ease, transform 220ms ease;
-}
-
-.header-shell.is-scrolled {
-  background-color: rgba(255, 255, 255, 0.96);
-  border-color: var(--border-subtle);
+  gap: 14px;
+  min-height: 68px;
 }
 
 .brand {
@@ -186,13 +169,12 @@ input[type="color"] {
   gap: 10px;
   text-decoration: none;
   color: var(--ink);
-  min-height: 44px;
-  padding-right: 4px;
+  min-height: 48px;
 }
 
 .brand-logo {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   object-fit: cover;
   background-color: #FFFFFF;
@@ -208,14 +190,14 @@ input[type="color"] {
 .brand-name {
   font-family: var(--font-display), Georgia, serif;
   font-weight: 600;
-  font-size: 1.02rem;
-  line-height: 1.12;
+  font-size: 1.08rem;
+  line-height: 1.14;
   letter-spacing: -0.015em;
   color: var(--ink);
 }
 
 .brand-area {
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   color: var(--ink-muted);
   line-height: 1.2;
 }
@@ -223,7 +205,7 @@ input[type="color"] {
 .desktop-nav {
   display: none;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 .nav-link {
@@ -234,9 +216,9 @@ input[type="color"] {
   color: var(--ink);
   text-decoration: none;
   font-weight: 500;
-  font-size: 0.92rem;
-  border-radius: var(--radius-pill);
-  transition: background-color 180ms ease, color 180ms ease;
+  font-size: 0.93rem;
+  border-radius: var(--radius-sm);
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
 .nav-link:hover {
@@ -248,8 +230,10 @@ input[type="color"] {
   background-color: var(--lavender-soft);
 }
 
-.btn-kinetic.header-cta {
-  display: none;
+.btn-nav {
+  min-height: 44px;
+  padding: 9px 16px;
+  margin-left: 6px;
 }
 
 .menu-trigger {
@@ -261,7 +245,7 @@ input[type="color"] {
   background-color: var(--surface-paper);
   color: var(--ink);
   border: 1px solid var(--border-control);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 600;
@@ -552,7 +536,7 @@ input[type="color"] {
 
 .hero-frame {
   position: relative;
-  min-height: 610px;
+  min-height: 540px;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -604,7 +588,7 @@ input[type="color"] {
   z-index: 2;
   width: min(100% - 32px, var(--container-max));
   margin-inline: auto;
-  padding: 104px 0 60px;
+  padding: 52px 0 56px;
 }
 
 .hero-copy-col {
@@ -1723,10 +1707,6 @@ textarea::placeholder {
     width: min(100% - 48px, var(--container-max));
   }
 
-  .btn-kinetic.header-cta {
-    display: inline-flex;
-  }
-
   .hero-actions {
     flex-direction: row;
     flex-wrap: wrap;
@@ -1769,16 +1749,12 @@ textarea::placeholder {
     display: flex;
   }
 
-  .btn-kinetic.header-cta {
-    display: inline-flex;
-  }
-
   .menu-trigger {
     display: none;
   }
 
   .hero-frame {
-    min-height: min(92svh, 820px);
+    min-height: min(85svh, 760px);
   }
 
   .hero-scrim {
@@ -1792,7 +1768,7 @@ textarea::placeholder {
   }
 
   .hero-content {
-    padding: 132px 0 96px;
+    padding: 88px 0 92px;
   }
 
   .facts-grid {
