@@ -1,0 +1,215 @@
+export type ServiceCategory = "rutin" | "estetik" | "tindakan";
+
+export interface ClinicService {
+  index: string;
+  title: string;
+  shortTitle: string;
+  bookingValue: string;
+  category: ServiceCategory;
+  categoryLabel: string;
+  description: string;
+  consultationFocus: readonly string[];
+  visualSrc: string;
+  visualAlt: string;
+  visualWidth: number;
+  visualHeight: number;
+  visualPosition: string;
+  visualCaption: string;
+  keywords: string;
+}
+
+export interface ClinicHourRow {
+  dayIndex: number;
+  label: string;
+  hours: string;
+  closed?: boolean;
+}
+
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+export const CLINIC = {
+  name: "Marlina Dental Care",
+  officialType: "Klinik Pratama",
+  shortName: "MARLINA",
+  shortArea: "Klinik Pratama · Pulo Gebang",
+  logoSrc: `${BASE_PATH}/images/marlina-logo.jpg`,
+  heroImage: `${BASE_PATH}/images/marlina-ruang-praktik.jpg`,
+  receptionImage: `${BASE_PATH}/images/marlina-resepsionis.jpg`,
+  consultationImage: `${BASE_PATH}/images/marlina-konsultasi.jpg`,
+  unitMonitorImage: `${BASE_PATH}/images/marlina-unit-monitor.jpg`,
+  whatsappNumber: "6282246365756",
+  phoneDisplay: "0822-4636-5756",
+  phoneHref: "tel:+6282246365756",
+  whatsappBaseUrl: "https://wa.me/6282246365756",
+  linktreeUrl: "https://linktr.ee/marlinadentalcare",
+  mapsUrl:
+    "https://www.google.com/maps/place/Marlina+Dental+Care+Pulogebang/@-6.1965071,106.9543891,17z/data=!3m1!4b1!4m6!3m5!1s0x2e698ba5361297bf:0xdc474997da5b74d6!8m2!3d-6.1965071!4d106.9543891!16s%2Fg%2F11krs5ldyn",
+  shortLocation:
+    "Pertokoan Blok FD 6, Perumahan Pulo Gebang Permai, Jakarta Timur",
+  fullAddress:
+    "Pertokoan Blok FD 6, Jl. Flamboyan, Perumahan Pulo Gebang Permai, RT.6/RW.12, Pulo Gebang, Kec. Cakung, Kota Jakarta Timur, DKI Jakarta 13950",
+  hoursSummary: "Senin - Sabtu, 11.00 - 20.00 WIB",
+} as const;
+
+export const BOOKING_SERVICES = [
+  "Scaling (Pembersihan Karang Gigi)",
+  "Restorasi / Penambalan Gigi",
+  "Pemasangan & Perawatan Behel",
+  "Perawatan Estetik Gigi",
+  "Pencabutan / Pemeriksaan Gigi Umum",
+  "Konsultasi & Tanya Estimasi Tarif",
+] as const;
+
+export const BOOKING_DAYS = [
+  "Senin",
+  "Selasa",
+  "Rabu",
+  "Kamis",
+  "Jumat",
+  "Sabtu",
+] as const;
+
+export const BOOKING_SLOTS = [
+  { value: "Siang (11.00 - 14.00 WIB)", label: "Siang (11.00 - 14.00)" },
+  { value: "Sore (14.00 - 17.00 WIB)", label: "Sore (14.00 - 17.00)" },
+  { value: "Malam (17.00 - 20.00 WIB)", label: "Malam (17.00 - 20.00)" },
+] as const;
+
+export const SERVICE_TABS: ReadonlyArray<{
+  id: string;
+  key: "semua" | ServiceCategory;
+  label: string;
+}> = [
+  { id: "tab-semua", key: "semua", label: "Semua" },
+  { id: "tab-rutin", key: "rutin", label: "Rutin" },
+  { id: "tab-estetik", key: "estetik", label: "Behel & Estetik" },
+  { id: "tab-tindakan", key: "tindakan", label: "Tindakan" },
+];
+
+export const CLINIC_SERVICES: readonly ClinicService[] = [
+  {
+    index: "01",
+    title: "Scaling (Pembersihan Karang Gigi)",
+    shortTitle: "Scaling Karang Gigi",
+    bookingValue: "Scaling (Pembersihan Karang Gigi)",
+    category: "rutin",
+    categoryLabel: "Perawatan rutin",
+    description:
+      "Pembersihan karang dan plak gigi secara menyeluruh untuk menjaga kesehatan gusi, mengurangi risiko radang, serta menyegarkan napas.",
+    consultationFocus: [
+      "Pemeriksaan kondisi karang gigi dan tepi gusi secara menyeluruh",
+      "Penjelasan estimasi biaya sesuai tingkat penumpukan karang sebelum tindakan",
+      "Saran perawatan sikat gigi harian dan jadwal kontrol berkala",
+    ],
+    visualSrc: `${BASE_PATH}/images/marlina-unit-monitor.jpg`,
+    visualAlt: "Foto asli dental unit bermonitor di ruang praktik Marlina Dental Care Pulo Gebang",
+    visualWidth: 900,
+    visualHeight: 1600,
+    visualPosition: "center 42%",
+    visualCaption: "Dental unit dengan layar monitor di Marlina Dental Care",
+    keywords: "scaling karang gigi pembersihan rutin gusi plak",
+  },
+  {
+    index: "02",
+    title: "Restorasi dan Penambalan Gigi",
+    shortTitle: "Restorasi & Tambal",
+    bookingValue: "Restorasi / Penambalan Gigi",
+    category: "tindakan",
+    categoryLabel: "Tindakan",
+    description:
+      "Penambalan gigi berlubang atau rusak dengan prosedur yang nyaman untuk mengembalikan fungsi kunyah dan melindungi jaringan gigi dari kerusakan lanjutan.",
+    consultationFocus: [
+      "Pengecekan kedalaman lubang serta sensitivitas gigi yang dikeluhkan",
+      "Pemilihan bahan tambalan yang sesuai dengan posisi dan warna gigi",
+      "Penjelasan langkah perawatan lanjutan bila diperlukan",
+    ],
+    visualSrc: `${BASE_PATH}/images/marlina-ruang-praktik.jpg`,
+    visualAlt: "Foto asli ruang praktik Marlina Dental Care Pulo Gebang dengan dua dental unit dan sekat kaca buram",
+    visualWidth: 1024,
+    visualHeight: 575,
+    visualPosition: "center center",
+    visualCaption: "Ruang tindakan dengan 2 dental unit bersekat kaca privasi",
+    keywords: "restorasi tambal gigi berlubang nyeri perbaikan",
+  },
+  {
+    index: "03",
+    title: "Pemasangan dan Perawatan Behel",
+    shortTitle: "Behel & Ortodonti",
+    bookingValue: "Pemasangan & Perawatan Behel",
+    category: "estetik",
+    categoryLabel: "Ortodonti",
+    description:
+      "Pemasangan kawat gigi dan kontrol rutin untuk merapikan susunan gigi serta membantu memperbaiki keseimbangan gigitan secara bertahap.",
+    consultationFocus: [
+      "Evaluasi susunan rahang, ruang gigi, dan tujuan perapian pasien",
+      "Rencana tahapan pemasangan serta jadwal kontrol berkala",
+      "Informasi rincian biaya awal dan kontrol rutin lewat admin klinik",
+    ],
+    visualSrc: `${BASE_PATH}/images/marlina-resepsionis.jpg`,
+    visualAlt: "Foto asli area resepsionis dan ruang tunggu Klinik Pratama Marlina Dental Care",
+    visualWidth: 1200,
+    visualHeight: 1600,
+    visualPosition: "center 46%",
+    visualCaption: "Area resepsionis dan ruang tunggu Klinik Pratama Marlina Dental Care",
+    keywords: "behel kawat gigi ortodonti orthodontic kontrol rapikan",
+  },
+  {
+    index: "04",
+    title: "Perawatan Estetik Gigi",
+    shortTitle: "Estetik Gigi",
+    bookingValue: "Perawatan Estetik Gigi",
+    category: "estetik",
+    categoryLabel: "Estetik",
+    description:
+      "Perawatan untuk memperbaiki tampilan warna maupun bentuk gigi agar terlihat lebih rapi dan selaras secara alami berdasarkan konsultasi dokter.",
+    consultationFocus: [
+      "Diskusi hasil tampilan gigi yang diinginkan pasien secara realistis",
+      "Penyesuaian pilihan perawatan dengan kondisi email dan gusi saat ini",
+      "Panduan menjaga hasil perawatan estetik agar bertahan lebih lama",
+    ],
+    visualSrc: `${BASE_PATH}/images/marlina-konsultasi.jpg`,
+    visualAlt: "Foto asli meja konsultasi dokter dan ruang perawatan Marlina Dental Care",
+    visualWidth: 768,
+    visualHeight: 1024,
+    visualPosition: "center 58%",
+    visualCaption: "Meja konsultasi dokter dan ruang perawatan ber-AC",
+    keywords: "estetik gigi aesthetic senyum tampilan veneer whitening",
+  },
+  {
+    index: "05",
+    title: "Pencabutan dan Pemeriksaan Gigi Umum",
+    shortTitle: "Cabut & Pemeriksaan",
+    bookingValue: "Pencabutan / Pemeriksaan Gigi Umum",
+    category: "tindakan",
+    categoryLabel: "Tindakan",
+    description:
+      "Pemeriksaan menyeluruh untuk keluhan sakit mendadak, konsultasi perawatan gigi anak maupun dewasa, hingga tindakan pencabutan bila memang diperlukan.",
+    consultationFocus: [
+      "Pemeriksaan sumber nyeri atau keluhan sebelum menentukan tindakan",
+      "Penjelasan opsi mempertahankan gigi atau pencabutan sesuai kondisi medis",
+      "Panduan pemulihan pascatindakan agar pasien tetap nyaman di rumah",
+    ],
+    visualSrc: `${BASE_PATH}/images/marlina-ruang-praktik.jpg`,
+    visualAlt: "Foto asli ruang pemeriksaan dan tindakan Marlina Dental Care Pulo Gebang",
+    visualWidth: 1024,
+    visualHeight: 575,
+    visualPosition: "center center",
+    visualCaption: "Ruang pemeriksaan dan tindakan Marlina Dental Care Pulo Gebang",
+    keywords: "cabut pencabutan pemeriksaan gigi umum sakit keluhan",
+  },
+];
+
+export const CLINIC_HOURS: readonly ClinicHourRow[] = [
+  { dayIndex: 1, label: "Senin", hours: "11.00 - 20.00 WIB" },
+  { dayIndex: 2, label: "Selasa", hours: "11.00 - 20.00 WIB" },
+  { dayIndex: 3, label: "Rabu", hours: "11.00 - 20.00 WIB" },
+  { dayIndex: 4, label: "Kamis", hours: "11.00 - 20.00 WIB" },
+  { dayIndex: 5, label: "Jumat", hours: "11.00 - 20.00 WIB" },
+  { dayIndex: 6, label: "Sabtu", hours: "11.00 - 20.00 WIB" },
+  {
+    dayIndex: 0,
+    label: "Minggu & Hari Libur Nasional",
+    hours: "Tutup",
+    closed: true,
+  },
+];
