@@ -88,7 +88,7 @@ export function SiteHeader({ onFocusBooking }: SiteHeaderProps) {
               className={`btn btn-nav ${scrolled ? "btn-primary" : "btn-light"}`}
               onClick={() => onFocusBooking?.()}
             >
-              Reservasi WA
+              Reservasi
             </a>
           </nav>
 
@@ -198,12 +198,12 @@ export function SiteHeader({ onFocusBooking }: SiteHeaderProps) {
                 onFocusBooking?.();
               }}
             >
-              Reservasi Jadwal via WhatsApp
+              Reservasi Kunjungan
             </a>
           </nav>
 
           <p className="mobile-dialog-note">
-            Senin sampai Sabtu (2 sesi harian sesuai jadwal dokter). Minggu dan Hari Libur Nasional tutup.
+            Praktik Senin hingga Sabtu dalam dua sesi harian. Tutup pada hari Minggu dan Hari Libur Nasional.
           </p>
         </div>
       </dialog>

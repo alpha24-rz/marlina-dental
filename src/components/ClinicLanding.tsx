@@ -64,7 +64,7 @@ async function copyToClipboard(text: string): Promise<boolean> {
 export function ClinicLanding() {
   const [status, setStatus] = useState<ClinicStatusState>({
     state: "checking",
-    text: "Jadwal praktik: Senin sampai Sabtu (sesuai sesi dokter). Minggu tutup.",
+    text: "Jadwal praktik: Senin hingga Sabtu sesuai sesi dokter. Tutup pada hari Minggu.",
     todayIndex: null,
   });
 
@@ -107,19 +107,19 @@ export function ClinicLanding() {
     );
     const upcomingSession = todayRow?.sessions.find((s) => nowMin < s.startMin);
 
-    let text = "Tutup sekarang. Buka kembali besok sesuai jadwal sesi dokter.";
+    let text = "Klinik sedang tutup. Praktik kembali besok sesuai jadwal sesi dokter.";
     if (activeSession) {
-      text = `Sedang praktik sekarang: ${activeSession.doctor} (${activeSession.timeLabel} WIB).`;
+      text = `Sedang melayani: ${activeSession.doctor} (${activeSession.timeLabel} WIB).`;
     } else if (upcomingSession) {
       const prefix =
         todayRow && todayRow.sessions[0] === upcomingSession
-          ? "Buka hari ini mulai"
-          : "Jeda antar sesi, lanjut";
-      text = `${prefix} ${upcomingSession.timeLabel} WIB (${upcomingSession.doctor}).`;
+          ? "Praktik hari ini dimulai"
+          : "Jeda antar sesi, sesi berikutnya";
+      text = `${prefix} pukul ${upcomingSession.timeLabel} WIB (${upcomingSession.doctor}).`;
     } else if (dayIdx === 0) {
-      text = "Tutup hari Minggu. Buka kembali Senin mulai 11.00 WIB (drg. Dannyar Ysmu).";
+      text = "Klinik tutup pada hari Minggu. Praktik kembali Senin pukul 11.00 WIB.";
     } else if (dayIdx === 6) {
-      text = "Sesi hari Sabtu selesai (Minggu libur). Buka kembali Senin pukul 11.00 WIB.";
+      text = "Sesi praktik hari Sabtu telah berakhir. Praktik kembali Senin pukul 11.00 WIB.";
     }
 
     setStatus({
@@ -166,7 +166,7 @@ export function ClinicLanding() {
     window.setTimeout(() => {
       dayRef.current?.focus({ preventScroll: true });
     }, 150);
-    announce(`Layanan ${chosenService} sudah dipilih di form reservasi.`);
+    announce(`Layanan ${chosenService} telah dipilih pada formulir reservasi.`);
   }
 
   function handlePickDoctor(chosenDoctor: ClinicDoctor) {
@@ -179,7 +179,7 @@ export function ClinicLanding() {
     window.setTimeout(() => {
       nameRef.current?.focus({ preventScroll: true });
     }, 150);
-    announce(`${chosenDoctor.name} sudah dipilih di form reservasi.`);
+    announce(`${chosenDoctor.name} telah dipilih pada formulir reservasi.`);
   }
 
   function handleScheduleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
@@ -208,10 +208,10 @@ export function ClinicLanding() {
 
     const nextErrors: BookingErrors = {};
     if (!service.trim()) nextErrors.service = "Pilih jenis perawatan terlebih dahulu.";
-    if (!day.trim()) nextErrors.day = "Pilih hari kunjungan (Senin sampai Sabtu).";
+    if (!day.trim()) nextErrors.day = "Pilih hari kunjungan (Senin hingga Sabtu).";
     if (!slot.trim()) nextErrors.slot = "Pilih sesi kunjungan.";
     if (patientName.trim().length < 2) {
-      nextErrors.name = "Tulis nama pasien minimal 2 huruf.";
+      nextErrors.name = "Masukkan nama lengkap pasien (minimal 2 karakter).";
     }
 
     setErrors(nextErrors);
@@ -225,18 +225,18 @@ export function ClinicLanding() {
     }
 
     const lines = [
-      `Halo Admin ${CLINIC.name},`,
-      `Saya ${patientName.trim()} ingin reservasi jadwal perawatan gigi:`,
+      `Yth. Resepsionis ${CLINIC.officialFullName},`,
+      `Saya ${patientName.trim()} bermaksud melakukan reservasi jadwal perawatan gigi dengan rincian berikut:`,
       `- Layanan: ${service}`,
       `- Rencana kunjungan: ${day}, ${slot}`,
     ];
     if (doctor.trim()) {
-      lines.push(`- Dokter pilihan: ${doctor}`);
+      lines.push(`- Preferensi dokter: ${doctor}`);
     }
     if (notes.trim()) {
       lines.push(`- Catatan: ${notes.trim()}`);
     }
-    lines.push("Apakah jadwal tersebut tersedia? Terima kasih.");
+    lines.push("Mohon informasi ketersediaan jadwal tersebut. Terima kasih.");
 
     const finalMessage = lines.join("\n");
     setComposedMessage(finalMessage);
@@ -245,7 +245,7 @@ export function ClinicLanding() {
 
     submitTimerRef.current = window.setTimeout(() => {
       setFormPhase("ready");
-      announce("Pesan reservasi siap dikirim ke WhatsApp admin klinik.");
+      announce("Permintaan reservasi siap dikirim ke resepsionis klinik.");
       window.setTimeout(() => waLinkRef.current?.focus(), 20);
     }, 180);
   }
@@ -254,8 +254,8 @@ export function ClinicLanding() {
     const ok = await copyToClipboard(composedMessage);
     setCopyBookingFeedback(
       ok
-        ? "Teks pesan berhasil disalin. Anda bisa menempelkannya di WhatsApp."
-        : "Browser tidak mengizinkan salin otomatis. Silakan blok teks pesan di atas lalu salin manual."
+        ? "Teks pesan berhasil disalin. Silakan tempelkan pada aplikasi WhatsApp."
+        : "Peramban tidak mendukung salin otomatis. Silakan pilih dan salin teks pesan di atas secara manual."
     );
   }
 
@@ -263,7 +263,7 @@ export function ClinicLanding() {
     const ok = await copyToClipboard(CLINIC.fullAddress);
     const msg = ok
       ? "Alamat lengkap klinik berhasil disalin."
-      : "Gagal menyalin otomatis. Anda bisa menyalin alamat langsung dari teks di atas.";
+      : "Salin otomatis tidak tersedia. Silakan salin alamat klinik langsung dari teks di atas.";
     setCopyAddressFeedback(msg);
     announce(msg);
   }
@@ -307,7 +307,7 @@ export function ClinicLanding() {
               </div>
               <h2>Jadwal praktik &amp; tim dokter</h2>
               <p className="section-desc">
-                Klinik melayani setiap Senin hingga Sabtu dalam dua sesi harian. Pilih tab di bawah untuk melihat jadwal per hari atau per dokter.
+                Klinik Pratama Marlina Dental Care melayani pasien setiap Senin hingga Sabtu dalam dua sesi harian. Silakan pilih tampilan jadwal per hari atau per dokter.
               </p>
 
               <div
@@ -432,9 +432,9 @@ export function ClinicLanding() {
                     01
                   </span>
                   <div>
-                    <h3>Konfirmasi slot lewat WhatsApp</h3>
+                    <h3>Konfirmasi jadwal kunjungan</h3>
                     <p>
-                      Kirim rencana perawatan dan pilihan sesi ke admin di {CLINIC.phoneDisplay} untuk memastikan jadwal dokter dan perkiraan biaya awal.
+                      Sampaikan rencana perawatan dan sesi kunjungan yang diinginkan ke resepsionis di {CLINIC.phoneDisplay} untuk memastikan ketersediaan dokter serta informasi estimasi biaya.
                     </p>
                   </div>
                 </li>
@@ -443,9 +443,9 @@ export function ClinicLanding() {
                     02
                   </span>
                   <div>
-                    <h3>Datang ke Blok FD 6 sesuai konfirmasi</h3>
+                    <h3>Kunjungan ke klinik sesuai jadwal</h3>
                     <p>
-                      Tunjukkan balasan jadwal dari admin saat tiba di Pertokoan Blok FD 6, Jl. Flamboyan, Perumahan Pulo Gebang Permai.
+                      Hadir di Pertokoan Blok FD 6, Jl. Flamboyan, Perumahan Pulo Gebang Permai sesuai jadwal yang telah dikonfirmasi oleh tim resepsionis.
                     </p>
                   </div>
                 </li>
@@ -459,9 +459,9 @@ export function ClinicLanding() {
               aria-labelledby="booking-heading"
             >
               <div className="booking-card-head">
-                <h2 id="booking-heading">Siapkan pesan reservasi</h2>
+                <h2 id="booking-heading">Formulir reservasi kunjungan</h2>
                 <p>
-                  Lengkapi rencana kunjungan Anda di sini, lalu kirim langsung ke WhatsApp resmi {CLINIC.name} ({CLINIC.phoneDisplay}).
+                  Lengkapi rencana kunjungan Anda berikut ini untuk mengirim permintaan jadwal langsung ke resepsionis {CLINIC.officialFullName} ({CLINIC.phoneDisplay}).
                 </p>
               </div>
 
@@ -473,7 +473,7 @@ export function ClinicLanding() {
                       className="form-alert form-alert-error"
                       role="alert"
                     >
-                      Mohon lengkapi {errorCount} kolom yang masih kosong sebelum mengirim ke WhatsApp.
+                      Mohon lengkapi {errorCount} kolom wajib berikut sebelum melanjutkan reservasi.
                     </div>
                   )}
 
@@ -506,14 +506,14 @@ export function ClinicLanding() {
                   </div>
 
                   <div className="field-group">
-                    <label htmlFor="booking-doctor">Dokter pilihan (opsional)</label>
+                    <label htmlFor="booking-doctor">Preferensi dokter (opsional)</label>
                     <select
                       id="booking-doctor"
                       name="doctor"
                       value={doctor}
                       onChange={(e) => setDoctor(e.target.value)}
                     >
-                      <option value="">Bebas / dokter yang bertugas</option>
+                      <option value="">Sesuai ketersediaan dokter</option>
                       {CLINIC_DOCTORS.map((doc) => (
                         <option key={doc.name} value={doc.name}>
                           {doc.name}
@@ -584,7 +584,7 @@ export function ClinicLanding() {
 
                   {selectedDayInfo && selectedDayInfo.sessions.length > 0 && (
                     <p className="day-duty-hint">
-                      Dokter hari {selectedDayInfo.label}:{" "}
+                      Dokter bertugas hari {selectedDayInfo.label}:{" "}
                       {selectedDayInfo.sessions
                         .map((s) => `${s.doctor} (${s.timeLabel})`)
                         .join(" · ")}
@@ -622,14 +622,14 @@ export function ClinicLanding() {
                       id="booking-notes"
                       name="notes"
                       rows={2}
-                      placeholder="Keluhan yang dirasakan atau pertanyaan estimasi biaya"
+                      placeholder="Keluhan singkat atau pertanyaan mengenai perawatan"
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                     />
                   </div>
 
                   <button type="submit" className="btn btn-primary btn-full" id="booking-submit">
-                    Siapkan Pesan WhatsApp
+                    Lanjutkan Reservasi
                   </button>
                 </form>
               )}
@@ -642,10 +642,10 @@ export function ClinicLanding() {
                   aria-busy="true"
                 >
                   <p className="state-title">
-                    Menyiapkan pesan reservasi untuk admin klinik...
+                    Menyusun permintaan reservasi Anda...
                   </p>
                   <p className="state-desc">
-                    Tautan WhatsApp ke {CLINIC.phoneDisplay} sedang disusun.
+                    Tautan pengiriman ke resepsionis klinik ({CLINIC.phoneDisplay}) sedang disiapkan.
                   </p>
                 </div>
               )}
@@ -653,7 +653,7 @@ export function ClinicLanding() {
               {formPhase === "ready" && (
                 <div id="booking-result" className="booking-result" aria-live="polite">
                   <p className="result-label">
-                    Pesan siap dikirim ke WhatsApp admin ({CLINIC.phoneDisplay}):
+                    Permintaan reservasi siap dikirim ke resepsionis klinik ({CLINIC.phoneDisplay}):
                   </p>
                   <pre id="booking-preview-text" className="message-preview">
                     {composedMessage}
@@ -667,7 +667,7 @@ export function ClinicLanding() {
                       rel="noopener noreferrer"
                       className="btn btn-primary btn-full"
                     >
-                      Buka WhatsApp Sekarang
+                      Kirim Permintaan via WhatsApp
                     </a>
                     <div className="result-secondary-row">
                       <button
@@ -676,7 +676,7 @@ export function ClinicLanding() {
                         id="copy-booking-btn"
                         onClick={handleCopyBooking}
                       >
-                        Salin Teks
+                        Salin Pesan
                       </button>
                       <button
                         type="button"
@@ -762,20 +762,20 @@ export function ClinicLanding() {
             </div>
 
             <div className="contact-card-dark">
-              <h3>Hubungi Admin Klinik</h3>
+              <h3>Hubungi Klinik</h3>
               <dl className="contact-list">
                 <div>
-                  <dt>WhatsApp / Telepon</dt>
+                  <dt>Reservasi &amp; Telepon</dt>
                   <dd>
                     <a
                       href={CLINIC.whatsappBaseUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {CLINIC.phoneDisplay} (Chat WhatsApp)
+                      {CLINIC.phoneDisplay} (WhatsApp Resmi)
                     </a>
                     <a href={CLINIC.phoneHref} className="contact-sub-link">
-                      Telepon langsung: {CLINIC.phoneDisplay}
+                      Panggilan telepon: {CLINIC.phoneDisplay}
                     </a>
                   </dd>
                 </div>
@@ -787,7 +787,7 @@ export function ClinicLanding() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      linktr.ee/marlinadentalcare (IG, TikTok &amp; Reservasi)
+                      linktr.ee/marlinadentalcare (Instagram, TikTok &amp; Reservasi)
                     </a>
                   </dd>
                 </div>
@@ -829,7 +829,7 @@ export function ClinicLanding() {
               </div>
             </div>
             <p className="footer-disclaimer">
-              Pratinjau konsep halaman web ini disiapkan khusus untuk {CLINIC.officialType} {CLINIC.name} menggunakan dokumentasi ruang, jadwal dokter, dan informasi publik klinik. Daftar tarif resmi dan penyesuaian tambahan dapat dilengkapi bersama pihak klinik.
+              Pratinjau halaman web ini disusun khusus untuk {CLINIC.officialType} {CLINIC.name} menggunakan dokumentasi ruang, jadwal dokter, serta informasi resmi klinik.
             </p>
           </div>
 
@@ -839,14 +839,14 @@ export function ClinicLanding() {
             <a href="#jadwal">Jadwal</a>
             <a href="#lokasi">Lokasi</a>
             <a href="#reservasi" onClick={focusBookingField}>
-              Reservasi WA
+              Reservasi
             </a>
             <a
               href={CLINIC.linktreeUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Linktree Resmi
+              Kanal Resmi
             </a>
           </nav>
         </div>

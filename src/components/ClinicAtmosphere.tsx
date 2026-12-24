@@ -49,7 +49,7 @@ export function ClinicAtmosphere() {
               <span className="motif-diamond" />
               <span className="motif-rule" />
             </div>
-            <h2 id="atmosphere-heading">Suasana asli ruang klinik</h2>
+            <h2 id="atmosphere-heading">Fasilitas &amp; ruang klinik</h2>
           </div>
           <p className="section-desc">
             Dokumentasi ruang tunggu, area resepsionis, meja konsultasi, dan ruang tindakan Klinik Pratama Marlina Dental Care di Pertokoan Blok FD 6, Pulo Gebang Permai.
@@ -61,7 +61,7 @@ export function ClinicAtmosphere() {
             <div ref={frameRef} className="parallax-frame parallax-frame-wide">
               <img
                 src={CLINIC.heroImage}
-                alt="Foto asli ruang praktik Marlina Dental Care Pulo Gebang dengan dua dental unit bersekat kaca privasi"
+                alt="Ruang praktik Klinik Pratama Marlina Dental Care Pulo Gebang dengan dua dental unit bersekat kaca privasi"
                 width={1024}
                 height={575}
                 loading="lazy"
@@ -80,7 +80,7 @@ export function ClinicAtmosphere() {
             <div className="parallax-frame parallax-frame-portrait">
               <img
                 src={CLINIC.receptionImage}
-                alt="Foto asli area resepsionis dan sofa ruang tunggu Klinik Pratama Marlina Dental Care"
+                alt="Area resepsionis dan sofa ruang tunggu Klinik Pratama Marlina Dental Care"
                 width={1200}
                 height={1600}
                 loading="lazy"
@@ -97,7 +97,7 @@ export function ClinicAtmosphere() {
             <div className="parallax-frame parallax-frame-card">
               <img
                 src={CLINIC.consultationImage}
-                alt="Foto asli meja konsultasi dokter dan ruang perawatan ber-AC di Marlina Dental Care"
+                alt="Meja konsultasi dokter dan ruang perawatan berpendingin ruangan di Klinik Pratama Marlina Dental Care"
                 width={768}
                 height={1024}
                 loading="lazy"
@@ -105,7 +105,7 @@ export function ClinicAtmosphere() {
                 style={{ objectPosition: "center 55%" }}
               />
               <span className="gallery-caption-bar">
-                Meja konsultasi &amp; area perawatan ber-AC
+                Area konsultasi dokter &amp; ruang perawatan berpendingin ruangan
               </span>
             </div>
           </figure>
@@ -114,7 +114,7 @@ export function ClinicAtmosphere() {
             <div className="parallax-frame parallax-frame-card">
               <img
                 src={CLINIC.unitMonitorImage}
-                alt="Foto asli dental unit bermonitor di ruang praktik Marlina Dental Care"
+                alt="Dental unit bermonitor di ruang praktik Klinik Pratama Marlina Dental Care"
                 width={900}
                 height={1600}
                 loading="lazy"
@@ -129,9 +129,9 @@ export function ClinicAtmosphere() {
 
           <div className="concept-note-card gallery-note">
             <div>
-              <h3>Informasi &amp; dokumentasi resmi klinik</h3>
+              <h3>Dokumentasi ruang klinik</h3>
               <p>
-                Seluruh foto ruangan di halaman ini diambil dari dokumentasi asli Klinik Pratama Marlina Dental Care di Google Maps. Profil tim dokter, promo terbaru, dan daftar tarif resmi dapat ditambahkan langsung kapan saja.
+                Seluruh foto ruangan pada halaman ini bersumber dari dokumentasi resmi Klinik Pratama Marlina Dental Care di Google Maps. Informasi daftar tarif, program perawatan, serta pembaruan jadwal dokter tersedia melalui kanal resmi klinik.
               </p>
             </div>
             <a
@@ -140,7 +140,7 @@ export function ClinicAtmosphere() {
               rel="noopener noreferrer"
               className="text-link gallery-note-link"
             >
-              Buka Linktree resmi (@marlinadentalcare)
+              Kunjungi kanal resmi (@marlinadentalcare)
             </a>
           </div>
         </div>

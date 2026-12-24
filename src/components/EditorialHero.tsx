@@ -54,7 +54,7 @@ export function EditorialHero({
       >
         <img
           src={CLINIC.heroImage}
-          alt="Foto asli ruang praktik Marlina Dental Care Pulo Gebang dengan dua dental unit berpartisi kaca buram"
+          alt="Ruang praktik Klinik Pratama Marlina Dental Care Pulo Gebang dengan dua dental unit berpartisi kaca buram"
           width={1024}
           height={575}
           fetchPriority="high"
@@ -80,7 +80,7 @@ export function EditorialHero({
             <h1>Perawatan gigi keluarga yang tenang, rapi, dan terjadwal.</h1>
 
             <p className="hero-lead">
-              Dari pembersihan karang gigi, tambal, pasang behel, hingga perawatan estetik. Pilih waktu kunjungan lewat WhatsApp agar setiap sesi berjalan nyaman tanpa antre panjang.
+              Melayani pembersihan karang gigi, penambalan, pemasangan behel, perawatan estetik, hingga pencabutan gigi. Jadwalkan kunjungan Anda sebelumnya agar setiap sesi pemeriksaan berlangsung nyaman tanpa waktu tunggu yang lama.
             </p>
 
             <div className="hero-status" id="clinic-status" data-state={statusState}>
@@ -95,7 +95,7 @@ export function EditorialHero({
                 className="btn-kinetic btn-kinetic-light"
                 onClick={onFocusBooking}
               >
-                <span>Jadwalkan via WhatsApp</span>
+                <span>Reservasi Kunjungan</span>
                 <span className="btn-kinetic-disc" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path
@@ -115,7 +115,7 @@ export function EditorialHero({
             </div>
 
             <p className="hero-visual-credit">
-              Foto ruang praktik asli Marlina Dental Care Pulo Gebang (sumber: profil Google Maps klinik).
+              Dokumentasi ruang praktik Klinik Pratama Marlina Dental Care, Pulo Gebang.
             </p>
           </div>
         </div>
@@ -127,12 +127,12 @@ export function EditorialHero({
             <div className="fact-cell">
               <dt>Jam Praktik</dt>
               <dd className="fact-value">Senin - Sabtu</dd>
-              <dd className="fact-sub">2 sesi tiap hari, tutup Minggu</dd>
+              <dd className="fact-sub">Dua sesi harian, tutup hari Minggu</dd>
             </div>
             <div className="fact-cell">
               <dt>Tim Dokter</dt>
               <dd className="fact-value">4 Dokter Gigi</dd>
-              <dd className="fact-sub">Berlisensi, cek tab jadwal dokter</dd>
+              <dd className="fact-sub">Berlisensi dan berpengalaman</dd>
             </div>
             <div className="fact-cell">
               <dt>Lokasi Klinik</dt>
@@ -140,7 +140,7 @@ export function EditorialHero({
               <dd className="fact-sub">Perumahan Pulo Gebang Permai</dd>
             </div>
             <div className="fact-cell">
-              <dt>WhatsApp Admin</dt>
+              <dt>Reservasi &amp; Informasi</dt>
               <dd className="fact-value fact-value-nowrap">
                 <a
                   href={CLINIC.whatsappBaseUrl}
@@ -150,7 +150,7 @@ export function EditorialHero({
                   {CLINIC.phoneDisplay}
                 </a>
               </dd>
-              <dd className="fact-sub">Reservasi &amp; tanya estimasi tarif</dd>
+              <dd className="fact-sub">Konfirmasi jadwal &amp; estimasi biaya</dd>
             </div>
           </dl>
         </div>

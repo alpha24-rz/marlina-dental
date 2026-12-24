@@ -92,7 +92,7 @@ export const BOOKING_SERVICES = [
   "Pemasangan & Perawatan Behel",
   "Perawatan Estetik Gigi",
   "Pencabutan / Pemeriksaan Gigi Umum",
-  "Konsultasi & Tanya Estimasi Tarif",
+  "Konsultasi & Informasi Estimasi Biaya",
 ] as const;
 
 export const BOOKING_DAYS = [
@@ -105,8 +105,8 @@ export const BOOKING_DAYS = [
 ] as const;
 
 export const BOOKING_SLOTS = [
-  { value: "Sesi Pagi / Siang (10.00 - 15.30 WIB)", label: "Pagi / Siang (sesuai sesi dokter)" },
-  { value: "Sesi Sore / Malam (16.00 - 20.00 WIB)", label: "Sore / Malam (16.00 - 20.00 WIB)" },
+  { value: "Sesi Pagi / Siang (10.00 - 15.30 WIB)", label: "Sesi Pagi / Siang (sesuai jadwal dokter)" },
+  { value: "Sesi Sore / Malam (16.00 - 20.00 WIB)", label: "Sesi Sore / Malam (16.00 - 20.00 WIB)" },
 ] as const;
 
 export const CLINIC_DOCTORS: readonly ClinicDoctor[] = [
@@ -173,7 +173,7 @@ export const CLINIC_SERVICES: readonly ClinicService[] = [
       "Saran perawatan sikat gigi harian dan jadwal kontrol berkala",
     ],
     visualSrc: `${BASE_PATH}/images/marlina-unit-monitor.jpg`,
-    visualAlt: "Foto asli dental unit bermonitor di ruang praktik Marlina Dental Care Pulo Gebang",
+    visualAlt: "Dental unit bermonitor di ruang praktik Klinik Pratama Marlina Dental Care Pulo Gebang",
     visualWidth: 900,
     visualHeight: 1600,
     visualPosition: "center 42%",
@@ -190,12 +190,12 @@ export const CLINIC_SERVICES: readonly ClinicService[] = [
     description:
       "Penambalan gigi berlubang atau rusak dengan prosedur yang nyaman untuk mengembalikan fungsi kunyah dan melindungi jaringan gigi dari kerusakan lanjutan.",
     consultationFocus: [
-      "Pengecekan kedalaman lubang serta sensitivitas gigi yang dikeluhkan",
+      "Pemeriksaan kedalaman lubang serta sensitivitas gigi yang dikeluhkan",
       "Pemilihan bahan tambalan yang sesuai dengan posisi dan warna gigi",
       "Penjelasan langkah perawatan lanjutan bila diperlukan",
     ],
     visualSrc: `${BASE_PATH}/images/marlina-ruang-praktik.jpg`,
-    visualAlt: "Foto asli ruang praktik Marlina Dental Care Pulo Gebang dengan dua dental unit dan sekat kaca buram",
+    visualAlt: "Ruang praktik Klinik Pratama Marlina Dental Care Pulo Gebang dengan dua dental unit dan sekat kaca buram",
     visualWidth: 1024,
     visualHeight: 575,
     visualPosition: "center center",
@@ -212,12 +212,12 @@ export const CLINIC_SERVICES: readonly ClinicService[] = [
     description:
       "Pemasangan kawat gigi dan kontrol rutin untuk merapikan susunan gigi serta membantu memperbaiki keseimbangan gigitan secara bertahap.",
     consultationFocus: [
-      "Evaluasi susunan rahang, ruang gigi, dan tujuan perapian pasien",
+      "Evaluasi susunan rahang, ruang gigi, dan tujuan perawatan ortodonti pasien",
       "Rencana tahapan pemasangan serta jadwal kontrol berkala",
-      "Informasi rincian biaya awal dan kontrol rutin lewat admin klinik",
+      "Penjelasan rincian biaya awal dan jadwal kontrol berkala bersama tim klinik",
     ],
     visualSrc: `${BASE_PATH}/images/marlina-resepsionis.jpg`,
-    visualAlt: "Foto asli area resepsionis dan ruang tunggu Klinik Pratama Marlina Dental Care",
+    visualAlt: "Area resepsionis dan ruang tunggu Klinik Pratama Marlina Dental Care",
     visualWidth: 1200,
     visualHeight: 1600,
     visualPosition: "center 46%",
@@ -235,15 +235,15 @@ export const CLINIC_SERVICES: readonly ClinicService[] = [
       "Perawatan untuk memperbaiki tampilan warna maupun bentuk gigi agar terlihat lebih rapi dan selaras secara alami berdasarkan konsultasi dokter.",
     consultationFocus: [
       "Diskusi hasil tampilan gigi yang diinginkan pasien secara realistis",
-      "Penyesuaian pilihan perawatan dengan kondisi email dan gusi saat ini",
+      "Penyesuaian pilihan perawatan dengan kondisi email gigi dan jaringan gusi saat ini",
       "Panduan menjaga hasil perawatan estetik agar bertahan lebih lama",
     ],
     visualSrc: `${BASE_PATH}/images/marlina-konsultasi.jpg`,
-    visualAlt: "Foto asli meja konsultasi dokter dan ruang perawatan Marlina Dental Care",
+    visualAlt: "Meja konsultasi dokter dan ruang perawatan berpendingin ruangan di Klinik Pratama Marlina Dental Care",
     visualWidth: 768,
     visualHeight: 1024,
     visualPosition: "center 58%",
-    visualCaption: "Meja konsultasi dokter dan ruang perawatan ber-AC",
+    visualCaption: "Meja konsultasi dokter dan ruang perawatan berpendingin ruangan",
     keywords: "estetik gigi aesthetic senyum tampilan veneer whitening",
   },
   {
@@ -254,14 +254,14 @@ export const CLINIC_SERVICES: readonly ClinicService[] = [
     category: "tindakan",
     categoryLabel: "Tindakan",
     description:
-      "Pemeriksaan menyeluruh untuk keluhan sakit mendadak, konsultasi perawatan gigi anak maupun dewasa, hingga tindakan pencabutan bila memang diperlukan.",
+      "Pemeriksaan menyeluruh untuk keluhan sakit gigi, konsultasi perawatan gigi anak maupun dewasa, hingga tindakan pencabutan apabila diperlukan secara medis.",
     consultationFocus: [
       "Pemeriksaan sumber nyeri atau keluhan sebelum menentukan tindakan",
       "Penjelasan opsi mempertahankan gigi atau pencabutan sesuai kondisi medis",
-      "Panduan pemulihan pascatindakan agar pasien tetap nyaman di rumah",
+      "Panduan pemulihan pascatindakan untuk menjaga kenyamanan pasien di rumah",
     ],
     visualSrc: `${BASE_PATH}/images/marlina-ruang-praktik.jpg`,
-    visualAlt: "Foto asli ruang pemeriksaan dan tindakan Marlina Dental Care Pulo Gebang",
+    visualAlt: "Ruang pemeriksaan dan tindakan Klinik Pratama Marlina Dental Care Pulo Gebang",
     visualWidth: 1024,
     visualHeight: 575,
     visualPosition: "center center",

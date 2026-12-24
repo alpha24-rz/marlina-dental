@@ -67,7 +67,7 @@ export function TreatmentShowcase({
             </div>
             <h2>Perawatan yang tersedia</h2>
             <p className="section-desc">
-              Pilih salah satu perawatan untuk melihat gambaran konsultasinya. Biaya tindakan disesuaikan kondisi medis gigi dan dapat ditanyakan terlebih dahulu lewat WhatsApp.
+              Pilih salah satu layanan di bawah ini untuk melihat cakupan konsultasi. Biaya tindakan disesuaikan dengan kondisi klinis pasien dan estimasinya dapat dikonfirmasi terlebih dahulu sebelum berkunjung.
             </p>
           </div>
 
@@ -78,7 +78,7 @@ export function TreatmentShowcase({
                 ref={searchRef}
                 type="search"
                 id="service-search"
-                placeholder="Ketik misalnya: scaling, behel, tambal"
+                placeholder="Cari layanan, misalnya: scaling, behel, atau tambal"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-describedby="service-count"
@@ -189,7 +189,7 @@ export function TreatmentShowcase({
                   <p className="stage-desc">{activeService.description}</p>
 
                   <p className="stage-focus-heading">
-                    Yang biasanya dibahas saat konsultasi
+                    Cakupan konsultasi awal
                   </p>
                   <ul className="stage-focus-list">
                     {activeService.consultationFocus.map((point) => (
@@ -202,7 +202,7 @@ export function TreatmentShowcase({
                     className="btn-kinetic btn-kinetic-plum btn-full"
                     onClick={() => onPickService(activeService.bookingValue)}
                   >
-                    <span>Pilih {activeService.shortTitle} untuk Reservasi</span>
+                    <span>Reservasi {activeService.shortTitle}</span>
                     <span className="btn-kinetic-disc" aria-hidden="true">
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                         <path
@@ -221,10 +221,10 @@ export function TreatmentShowcase({
           ) : (
             <div id="service-empty-state" className="empty-state">
               <p className="state-title">
-                Tidak ada layanan yang cocok dengan pencarian Anda.
+                Layanan yang Anda cari belum ditemukan pada daftar ini.
               </p>
               <p className="state-desc">
-                Jika keluhan gigi Anda belum tercantum di daftar ini, tampilkan ulang semua layanan atau tanyakan langsung ke admin lewat WhatsApp.
+                Anda dapat menampilkan kembali seluruh layanan atau menghubungi resepsionis klinik untuk berkonsultasi mengenai keluhan gigi Anda.
               </p>
               <div className="empty-actions">
                 <button
@@ -235,7 +235,7 @@ export function TreatmentShowcase({
                     setSearchQuery("");
                     setActiveCategory("semua");
                     searchRef.current?.focus();
-                    onAnnounce("Filter layanan direset. Menampilkan semua 5 layanan.");
+                    onAnnounce("Filter layanan diatur ulang. Menampilkan seluruh 5 layanan.");
                   }}
                 >
                   Tampilkan Semua Layanan
@@ -244,10 +244,10 @@ export function TreatmentShowcase({
                   type="button"
                   className="btn btn-primary"
                   onClick={() =>
-                    onPickService("Konsultasi & Tanya Estimasi Tarif")
+                    onPickService("Konsultasi & Informasi Estimasi Biaya")
                   }
                 >
-                  Tanya Admin via WhatsApp
+                  Konsultasi dengan Klinik
                 </button>
               </div>
             </div>
