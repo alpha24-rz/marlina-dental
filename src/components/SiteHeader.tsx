@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CLINIC } from "@/data/clinic";
 
 interface SiteHeaderProps {
@@ -9,9 +9,17 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ onFocusBooking }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openBtnRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   function openMenu() {
     const dialog = dialogRef.current;
@@ -42,7 +50,7 @@ export function SiteHeader({ onFocusBooking }: SiteHeaderProps) {
         Langsung ke isi utama
       </a>
 
-      <header className="site-header">
+      <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
         <div className="container header-inner">
           <a
             href="#top"
@@ -77,7 +85,7 @@ export function SiteHeader({ onFocusBooking }: SiteHeaderProps) {
             </a>
             <a
               href="#booking"
-              className="btn btn-primary btn-nav"
+              className={`btn btn-nav ${scrolled ? "btn-primary" : "btn-light"}`}
               onClick={() => onFocusBooking?.()}
             >
               Booking WA
